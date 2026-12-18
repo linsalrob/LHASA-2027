@@ -101,6 +101,8 @@ issue-based dialogue between command-line AI agents on HPC systems, an
 external conversational AI, and a human investigator. Local workspaces remain the 
 authoritative location for data and code execution.
 
+We developed a new approach that we call Agent Handoffs, essentially a protocol for maintaining the scientific record, providing continuity across multiple agents,sessions, and computing environments, and recording provenance of agentic analysis.
+
 We evaluate Agent Handoffs descriptively from its own operational record: 16 weeks
 across 20 projects and two national supercomputers, with 614 commits, 44 issues and 779 comments.
 
@@ -149,7 +151,7 @@ In this paper we explore the outcomes of nearly 800 issue and pull requests over
 - **RQ2, correction:** what correction-announcing comments are observable, what
   prompts the corrections, and what does the record fail to capture?
 - **RQ3, authority:** where do humans direct or gate the work, can the
-  record show who acted, and can the agents learn to reduce that intervention?
+  record show who acted, and can the agents improve their reasoning to reduce the need for gating and optimise the use of researchers time.
 
 The aggregate analysis is retrospective, over a frozen ~16-week record. A
 separate prospective case covers a later, bounded interval: the preparation
@@ -471,9 +473,9 @@ propose.
 
 ## Proposals for Long Horizon Agentic Scientific Applications
 
-Based on our experiences, we propose seven operational principles for long-horizon agentic scientific applications. We express these principles as reusable agent instructions (typically provided in `AGENTS.md`), complemented by infrastructure-level mechanisms for identity, provenance, resource accounting, coordination, validation and evaluation.
+Based on our experiences, we propose seven principles for long-horizon agentic scientific applications. We express these principles as reusable agent instructions (typically provided in `AGENTS.md`), complemented by infrastructure-level mechanisms for identity, provenance, resource accounting, coordination, validation and evaluation.
 
-**Identity and permissions.** Agents, relayed external-AI text, and the
+**1. Identity and permissions.** Agents, relayed external-AI text, and the
 investigator all post under one GitHub account, so the record cannot say who
 did what without trusting self-reported headers. Nor can the record show
 which credentials or scopes each action used. In practice two mechanisms
@@ -483,7 +485,7 @@ own permission prompts (Case A).
 We propose that for long horizon agentic scientific applications we should use distinct, least-privilege machine identities, and verifiable
 actor, system, and session metadata in GitHub comments to ensure provenance and tracability. You can neither determine which agent was responsible for an action, nor whether a human authorised an action based on the self-reported headers or signed commits under a shared identity.
 
-**Scheduler integration and resource accounting.** The system was designed to sit above the
+**2. Scheduler integration and resource accounting.** The system was designed to sit above the
 schedulers. Agents submit Slurm and PBS jobs in their own
 workspaces, and 121 comments mention scheduler terms. Yet job IDs and
 service-unit figures appear only in prose, so no resource total in this paper
@@ -493,7 +495,7 @@ We propose recording job IDs in a structured field of each handoff manifest and
 attaching the corresponding accounting summary (`sacct`/`qstat` extracts) when
 results are reported. This would enable agents to accurately measure the costs associated with the long horizon agentic work.
 
-**Provenance of derived artifacts.** Case B's error survived because a fixed
+**3. Provenance of derived artifacts.** Case B's error survived because a fixed
 generator did not regenerate its outputs, and a stale file kept a
 trustworthy-looking name. Git pins committed files, but not the relationship
 between a script version and the derived files in a workspace. Issue text
@@ -503,7 +505,7 @@ We propose that key inputs be hashed on content (and this is now shared policy f
 issue text at freeze points, for example by exporting it to the repository,
 so that conclusions cite immutable evidence.
 
-**Concurrent agents and coordination.** When three agents shared one tracking
+**4. Concurrent agents and coordination.** When three agents shared one tracking
 issue (Case D), they divided work cleanly but mostly worked in parallel
 rather than in conversation. Two hit the same toolchain blocker, and only
 later did a third cite the workaround. Nothing in the system wakes an agent
@@ -514,7 +516,7 @@ effects: one agent's report twice triggered an automated bot.
 We propose a machine-readable claims list and a shared blockers log as part of the issue, a notification path from the issue to the agent sessions,
 and a posting linter for agent comments that escapes bot mentions. While there are continuous systems, as noted above, we also reiterate the importance of human-in-the-loop, and the continual monitoring of long horizon workflows to avoid agents heading off on tangents.
 
-**Failure handling and recovery.** Recovery was visible but manual. Examples
+**5. Failure handling and recovery.** Recovery was visible but manual. Examples
 include agents noticing that a monitoring pipeline had left state stale for 12
 hours, that a quota reading was out of date, or that a local continuity file
 held an answer they had missed for 11 days. None of these failures was
@@ -524,7 +526,7 @@ We propose lightweight checks run in continuous integration, for example requiri
 `PROJECT.md` and manifest files, enforcing file-size limits, ensuring consultations without a recorded response are actioned, and avoiding stale derived 
 files whose generator has changed.
 
-**Evaluation built into the record.** Building the evaluation in this paper
+**6. Evaluation built into the record.** Building the evaluation in this paper
 required multi-coder labelling, including two blinded review passes, and
 adjudication because the record was written for people, not for measurement.
 Case D illustrates a different approach:
@@ -535,7 +537,7 @@ of other sessions was incomplete.
 We propose lightweight structured headers (e.g. actor, system, event type,
 evidence commit) on every agent post.
 
-**Accumulation of durable scientific knowledge.** An important distinction in long-horizon agentic science is between recording scientific activity and accumulating scientific knowledge. Although the persistent record captures experiments, discussions, corrections and decisions, subsequent agents should not have to reconstruct established knowledge from an increasingly large collection of historical exchanges. Instead, agents should maintain a continually evolving representation of the scientific understanding of the project, including established findings, rejected hypotheses, negative results, methodological constraints and unresolved questions. Importantly, this representation must retain the provenance of the underlying evidence and distinguish established findings from provisional interpretations.
+**7. Accumulation of durable scientific knowledge.** An important distinction in long-horizon agentic science is between recording scientific activity and accumulating scientific knowledge. Although the persistent record captures experiments, discussions, corrections and decisions, subsequent agents should not have to reconstruct established knowledge from an increasingly large collection of historical exchanges. Instead, agents should maintain a continually evolving representation of the scientific understanding of the project, including established findings, rejected hypotheses, negative results, methodological constraints and unresolved questions. Importantly, this representation must retain the provenance of the underlying evidence and distinguish established findings from provisional interpretations.
 
 We propose that agents explicitly consolidate scientific knowledge into durable project context at the conclusion of substantive investigations. Where new evidence supersedes previous conclusions, agents should update the project context (e.g. in `PROJECT.md`) while preserving the history and rationale for the change. Where lessons transcend individual projects, they should be propagated into shared agent instructions, reusable tools, or validation procedures, as illustrated in Case B. This provides a mechanism for cumulative learning without requiring modification of the underlying language models. 
 
