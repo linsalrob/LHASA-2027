@@ -112,8 +112,6 @@ preparing and cross-reviewing this paper.
 We surface multiple limitations that Long Horizon Agentic Scientific Applications must accomodate and distil these experiences into proposals for working with agentic scientific applications on HPC systems surrounding identity, provenance, scheduler-aware state, authority for external actions, and
 evaluation which all need to be built into the record.
 
-<!-- ===== sections/introduction.md | owner: integration ===== -->
-
 <!-- Integration (Claude Code). Citations: only keys present in references.bib. -->
 
 # Introduction
@@ -173,8 +171,6 @@ Our contributions are:
 
 Our evaluation is observational, and we built and use the system. This paper is also not unbiased: the AI agents that worked in it also drafted, coded and reviewed this evaluation.
 
-<!-- ===== sections/related-work.md | owner: related work (Antigravity) ===== -->
-
 # Related Work
 
 Agent Handoffs sits at the intersection of three established areas: long-horizon agentic AI for science and software engineering, scientific workflow management on high-performance computing (HPC) infrastructure, and provenance-oriented research collaboration. Rather than replacing execution engines or formal provenance standards, it addresses an operational coordination gap across isolated runtime and authority boundaries.
@@ -196,8 +192,6 @@ These systems excel once computational stages, inputs, and failure models are we
 Ensuring that computational artefacts remain findable, accessible, interoperable, and reusable is formalised in the FAIR principles for scientific data [@wilkinson2016fair] and research software [@barker2022fair4rs]. Standardised provenance models such as W3C PROV-O [@lebo2013provo] represent entities, activities, and agents as formal semantic graphs, while RO-Crate [@soilandreyes2022rocrate] and Workflow Run RO-Crate [@leo2024wfrun] package datasets, workflow definitions, and execution provenance into self-describing archival bundles. Separately, Git version control and GitHub issues are widely used for transparent software evolution and scientific collaboration [@ram2013git; @perezriverol2016github].
 
 Agent Handoffs builds on ordinary Git and GitHub primitives without requiring RDF ontologies or post-hoc archive packaging during active work, yet differs from routine repository collaboration in three ways: (1) explicit artefact-role separation between durable project context (`PROJECT.md`), reusable tools (`shared/`), and consultation-specific evidence snapshots (`handoffs/`), keeping authoritative datasets and scratch workspaces off-repository; (2) an asynchronous consultation and manual return-prompt protocol (`PROMPT FOR <AGENT>` and cross-system route headers) bridging isolated local CLI sessions and non-privileged external collaborators under human gating; and (3) an empirical evaluation of where this lightweight design supports continuity versus where informal conventions break down—including mutable issue text, un-enforced return paths, single-account actor conflation, and stale derived files that are not captured automatically by Git history (Sections "Operational Evidence" and "Case Studies").
-
-<!-- ===== sections/architecture.md | owner: architecture (Codex) ===== -->
 
 # Architecture and Handoff Protocol
 
@@ -223,10 +217,6 @@ When resuming, a local agent can recover the objective, evidence, and open decis
 ![**Fig. 2. Separately authorised workspaces share versioned context and issue records.** External consultation and optional automated PR review provide distinct feedback paths.](figures/fig_architecture.png){#fig:architecture}
 
 ![**Fig. 3. The agentic protocol.** A consultation starts with a scoped decision and can recur when execution or review raises a new question. The arrows represent actions by people or agents.](figures/fig_protocol.png){#fig:protocol}
-
-<!-- Editable source for both figures: sections/architecture-figures.tex. -->
-
-<!-- ===== ../evidence/sections/evaluation.md | owner: evidence audit (Claude) ===== -->
 
 <!--
 Evidence audit (issue #61), Claude Code. AUTHORITATIVE working draft of the
@@ -447,8 +437,6 @@ design requirements rather than anecdotes <!-- D-1..7; D7 is the convention drif
 - stale filesystem-quota readings;
 - external side effects that required human-held credentials.
 
-<!-- ===== sections/discussion.md | owner: integration ===== -->
-
 <!-- Integration (Claude Code). Observed items cite cases/evidence in evaluation.md;
 everything under "Proposed" is NOT implemented and must stay labelled as such. -->
 
@@ -634,8 +622,6 @@ or more reliable, but our perspective is that it does all three.
 
 
 
-<!-- ===== sections/conclusion.md | owner: integration ===== -->
-
 <!-- Integration (Claude Code). -->
 
 # Conclusion
@@ -646,8 +632,6 @@ conversational collaborators and HPC systems. They do so by making the state
 of a question, its evidence, and its corrections durable, not by automating
 decisions. The operational record becomes provenance. By consolidating the evolving scientific understanding into durable project context and propagating methodological lessons into shared agent policy, long-horizon agentic systems can support cumulative learning across otherwise independent sessions, agents and models. The continually enriching record shows frequent, visible corrections where agents correct themselves and each other, enabling work to move between supercomputers, and to continually remain under human control. It also shows the gaps a production system for agentic science on HPC must close: identity, scheduler-linked accounting, provenance of derived artifacts, a way to reach agents without a human relay, and evaluation designed into the record
 from the start.
-
-<!-- ===== sections/back-matter.md | owner: integration ===== -->
 
 <!-- Integration (Claude Code). Placeholders for human authors; nothing here is final. -->
 

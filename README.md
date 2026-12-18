@@ -31,12 +31,11 @@ To use ManuMD you need to create a GitHub personal access token (PAT) with read 
 3. Click Personal access tokens > Fine-grained tokens.
 4. Click Generate new token.
 5. Fill in the details:
-  - Token name: Give it a descriptive name (e.g., cli-read-write).
-  - Expiration: Choose a duration (e.g., 30 or 90 days). [I always say at least 90 days because I am lazy]
-  - Repository access: Select Only select repositories and choose the repo(s) you need. [I just say all repos because I am lazy]
-    - Expand Permissions > Repository permissions:
-    - Set Contents to Read and write (this covers standard git pull, git push, and file edits).
-6. Click Generate token at the bottom and copy it immediately (you won't be able to see it again).
+   - **Token name**: Give it a descriptive name (e.g., `lhasa-2027-manumd`).
+   - **Expiration**: Choose a short duration (e.g., 7 days or a custom date covering your editing session).
+   - **Repository access**: Select **Only select repositories** and choose only your fork of `LHASA-2027`.
+   - **Permissions > Repository permissions**: Set **Contents** to **Read and write** (this covers reading, editing, and committing files) and leave all other permissions at **No access**.
+6. Click **Generate token** at the bottom and copy it immediately (you won't be able to see it again). When you have finished editing, revoke and delete the token in GitHub Settings.
 
 Once you have done that, you can access the manuscript using ManuMD: https://linsalrob.github.io/manumd/
 
