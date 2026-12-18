@@ -17,7 +17,8 @@ Every number here appears in evidence/sections/evaluation.md and evidence-regist
 Scientific investigations rarely follow a fixed pipeline. They span many
 sessions, revise hypotheses as evidence accumulates, cross computing systems,
 and depend on human judgement about scope, compute and disclosure. We describe
-Agent Handoffs, a lightweight system that uses ordinary Git and GitHub
+Agent Handoffs, a lightweight system for maintaining scientific continuity 
+across independent AI agents. It uses ordinary Git and GitHub
 primitives to carry durable project context, compact evidence snapshots and
 issue-based dialogue between command-line AI agents on HPC systems, an
 external conversational AI, and a human investigator. Local workspaces remain

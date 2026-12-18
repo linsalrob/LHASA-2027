@@ -655,7 +655,7 @@ from the start.
 
 <!-- TODO(Rob): funding, facilities, people; confirm consent before naming anyone. -->
 This work was supported by awards from the Australian Research Council DP250103825 and FL250100019. This work used resources of the Pawsey Supercomputing Research Centre and
-the National Computational Infrastructure accessed under an award from the National Competitive Merit Application Scheme to RAE.
+the National Computational Infrastructure accessed under an award from the National Computational Merit Allocation Scheme to RAE.
 <!-- TODO(Rob): confirm exact acknowledgement wording required by each facility and project codes. -->
 
 # Use of AI Tools
