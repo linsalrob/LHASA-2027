@@ -4,10 +4,10 @@ takeaway: Separately authorised workspaces share versioned context and issue rec
 placement: manuscript, System Design (unchanged)
 caption: Separately authorised workspaces share versioned context and issue records. External consultation and optional automated PR review provide distinct feedback paths.
 alt: Architecture diagram of local workspaces on two HPC systems, a Git/GitHub record, an external AI collaborator, a human investigator and an optional automated PR reviewer.
-sources: sections/architecture-figures.tex; tools/render_figures.sh
+sources: figures/fig_architecture.png (pre-rendered from TikZ)
 owner: Codex
 status: existing (reviewed in #61 second pass)
-caveat: Unchanged by the figure round; PNG preview of the TikZ source. Rendered paths: figures/fig_architecture.{pdf,png}.
+caveat: Unchanged by the figure round; pre-rendered PNG committed directly in manuscript/figures/fig_architecture.png.
 png: fig_architecture.png
 ---
 id: fig-protocol
@@ -16,7 +16,7 @@ takeaway: A consultation starts with a scoped decision and can recur when execut
 placement: manuscript, System Design (unchanged)
 caption: A consultation starts with a scoped decision and can recur when execution or review raises a new question. The arrows represent actions by people or agents.
 alt: Cyclic protocol diagram from a scoped question through consultation, decision, execution and recorded evidence.
-sources: sections/architecture-figures.tex; tools/render_figures.sh
+sources: figures/fig_protocol.png (pre-rendered from TikZ)
 owner: Codex
 status: existing (reviewed in #61 second pass)
 caveat: Unchanged by the figure round.

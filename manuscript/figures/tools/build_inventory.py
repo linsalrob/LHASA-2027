@@ -46,7 +46,7 @@ for r in recs:
         r["_png"] = os.path.join(out, r["id"] + ".png")
         r["_renders"] = sorted(glob.glob(os.path.join(out, r["id"] + ".*")) +
                                glob.glob(os.path.join(out, r["id"] + "-slide.*")))
-        for ext in ("svg", "pdf", "png"):
+        for ext in ("png",):
             if not os.path.exists(os.path.join(out, f"{r['id']}.{ext}")):
                 problems.append(f"{r['id']}: missing {r['id']}.{ext}")
     if not os.path.exists(r["_png"]):

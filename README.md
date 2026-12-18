@@ -14,25 +14,37 @@ figure placement are still being finalised.
 
 | Path | Contents |
 |---|---|
-| `manuscript/main.md` | The full draft, **generated** from the section files. Read this one. |
-| `manuscript/sections/` | Section sources. Edit these, not `main.md`. |
-| `manuscript/references.bib` | Verified references. |
-| `manuscript/figures/` | Figures. All rendered figures sit directly in this folder (`<id>.svg/.pdf/.png`, plus a 1920×1080 `<id>-slide` variant). Each `fig-*/` subfolder holds that figure's `make.py` and `figure.md` (caption, alt text, sources, caveats). See `figures/INVENTORY.md` and `figures/STYLE.md`. |
-| `manuscript/tools/` | `assemble.py` builds `main.md` and runs checks; `render_preview.sh` makes a PDF preview. |
+| `manuscript/main.md` | The full draft. Read and edit this one. |
+| `manuscript/references.bib` | References. |
+| `manuscript/figures/` | Figures. All rendered figures sit directly in this folder. The sub-folders contain scripts that generate the figures, but some of them have been subsequently edited by hand. |
 | `evidence/sections/evaluation.md` | The evaluation section (aggregate evidence and case studies). |
 | `evidence/` | Methods, coding codebook, self-study protocol, and aggregate tables used by the text and figures. |
 
-## Build
+## Editing the manuscript
 
-```sh
-cd manuscript
-python3 tools/assemble.py              # regenerate main.md and run checks
-tools/render_preview.sh preview.pdf    # needs pandoc >= 3 and lualatex
-```
+Before you begin, fork this repo. You don't need to clone it, you can edit in a web browser using our awesome [ManuMD](https://linsalrob.github.io/manumd/) Markdown editor. You can also edit the manuscript in your own local editor and push changes to your fork if you want.
 
-Committed figure renders are authoritative. Some figure scripts
-(`fig-corpus`, `fig-correction`, `fig-caseE`) read item-level evidence that is
-not in this repository, so they cannot be re-rendered from here.
+To use ManuMD you need to create a GitHub personal access token (PAT) with read and write permissions for your forked repo.
+
+1. Go to GitHub and click your profile photo (top right) > Settings.
+2. Scroll to the bottom of the left sidebar and click Developer settings.
+3. Click Personal access tokens > Fine-grained tokens.
+4. Click Generate new token.
+5. Fill in the details:
+   - **Token name**: Give it a descriptive name (e.g., `lhasa-2027-manumd`).
+   - **Expiration**: Choose a short duration (e.g., 7 days or a custom date covering your editing session).
+   - **Repository access**: Select **Only select repositories** and choose only your fork of `LHASA-2027`.
+   - **Permissions > Repository permissions**: Set **Contents** to **Read and write** (this covers reading, editing, and committing files) and leave all other permissions at **No access**.
+6. Click **Generate token** at the bottom and copy it immediately (you won't be able to see it again). When you have finished editing, revoke and delete the token in GitHub Settings.
+
+Once you have done that, you can access the manuscript using ManuMD: https://linsalrob.github.io/manumd/
+
+Click on GitHub and fill in the form like this (the recent manuscripts should be empty), but change linsalrob to your repo ID, and paste your PAT on the bottom line.
+
+![**ManuMD settings**. Set up your ManuMD GitHub panel like this and you can load, edit, and commit the files](img/manumd.png){#fig:manumd}
+
+Basically I always use Preview mode and Focus, and then you can just double click anywhere to edit the text, but check out all the options, and also there is a [complete manuMD read the docs](https://manumd.readthedocs.io/) if you want to learn more.
+
 
 ## What is not here
 

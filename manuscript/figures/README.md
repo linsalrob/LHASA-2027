@@ -9,9 +9,9 @@ Each `fig-*/` directory is one figure, owned by one agent:
 | `fig-capabilities/`, `fig-positioning/` (optional), `style/`, `reviews/` | Antigravity (style seeded by Claude) |
 | `tools/`, `INVENTORY.md`, `gallery/` (generated) | Claude (integration) |
 
-Existing figures `fig_architecture.*` and `fig_protocol.*` (Codex, TikZ in
-`../sections/architecture-figures.tex`) and the weekly activity figure
-(`../../evidence/make_figures.py`) are unchanged.
+Existing figures `fig_architecture.png` and `fig_protocol.png` (Codex,
+pre-rendered PNGs) and the weekly activity figure
+(`fig_weekly_activity.png`, from `../../evidence/make_figures.py`) are unchanged.
 
 Inside a figure directory:
 
@@ -20,8 +20,8 @@ Inside a figure directory:
 * `figure.md`: `key: value` lines, one per field: `id`, `title`, `takeaway`,
   `placement` (manuscript section, or `slide-only`/`supplement`), `caption`,
   `alt`, `sources` (exact paths and commit), `owner`, `status`, `caveat`.
-* `<id>.{svg,pdf,png}`: manuscript version (PNG 300 dpi).
-* `<id>-slide.{svg,pdf,png}`: 16:9 slide version (PNG 1920×1080) where it
+* `<id>.png`: committed manuscript PNG (300 dpi; generation scripts can also emit SVG/PDF locally if needed).
+* `<id>-slide.png`: committed 16:9 slide PNG (1920×1080) where it
   differs; same data and claims, larger text, simpler layout.
 
 Shared style: `style/lhasa_style.py` (Okabe–Ito palette, fixed actor colours,
