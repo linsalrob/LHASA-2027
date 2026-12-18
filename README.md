@@ -14,25 +14,11 @@ figure placement are still being finalised.
 
 | Path | Contents |
 |---|---|
-| `manuscript/main.md` | The full draft, **generated** from the section files. Read this one. |
-| `manuscript/sections/` | Section sources. Edit these, not `main.md`. |
-| `manuscript/references.bib` | Verified references. |
-| `manuscript/figures/` | Figures. All rendered figures sit directly in this folder (`<id>.svg/.pdf/.png`, plus a 1920×1080 `<id>-slide` variant). Each `fig-*/` subfolder holds that figure's `make.py` and `figure.md` (caption, alt text, sources, caveats). See `figures/INVENTORY.md` and `figures/STYLE.md`. |
-| `manuscript/tools/` | `assemble.py` builds `main.md` and runs checks; `render_preview.sh` makes a PDF preview. |
+| `manuscript/main.md` | The full draft. Read and edit this one. |
+| `manuscript/references.bib` | References. |
+| `manuscript/figures/` | Figures. All rendered figures sit directly in this folder. The sub-folders contain scripts that generate the figures, but some of them have been subsequently edited by hand. |
 | `evidence/sections/evaluation.md` | The evaluation section (aggregate evidence and case studies). |
 | `evidence/` | Methods, coding codebook, self-study protocol, and aggregate tables used by the text and figures. |
-
-## Build
-
-```sh
-cd manuscript
-python3 tools/assemble.py              # regenerate main.md and run checks
-tools/render_preview.sh preview.pdf    # needs pandoc >= 3 and lualatex
-```
-
-Committed figure renders are authoritative. Some figure scripts
-(`fig-corpus`, `fig-correction`, `fig-caseE`) read item-level evidence that is
-not in this repository, so they cannot be re-rendered from here.
 
 ## What is not here
 
