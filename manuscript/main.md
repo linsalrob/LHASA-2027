@@ -20,7 +20,7 @@ author:
       - ref: 4
       - ref: 5
     orcid: "0000-0002-2651-8719"
-    email: vijini.mallawaarachchi@flinders.edu.au 
+    email: vijini.mallawaarachchi@flinders.edu.au
 
   - name: Elizabeth A. Dinsdale
     affiliations:
@@ -40,32 +40,33 @@ author:
 affiliations:
     - id: 1
       department: Discipline of Surgery, School of Medicine
-      institution: College of Health, Adelaide University
+      name: College of Health, Adelaide University
       city: Adelaide
       state: South Australia
-      zip: 5000
+      postal-code: 5000
       country: Australia
 
     - id: 2
       department: Department of Surgery - Otolaryngology Head and Neck Surgery and the Basil Hetzel Institute for Translational Health Research
-      institution: The Queen Elizabeth Hospital, Central Adelaide Local Health Network
+      name: The Queen Elizabeth Hospital, Central Adelaide Local Health Network
       city: Adelaide
       state: South Australia
-      zip: 5000
+      postal-code: 5000
       country: Australia
 
     - id: 3
-      institution: Pawsey Supercomputing Research Centre,
+      name: Pawsey Supercomputing Research Centre
       city: Perth
       state: Western Australia
+      postal-code: 6151
       country: Australia
 
     - id: 4
       department: College of Science and Engineering
-      institution: Flinders University
+      name: Flinders University
       city: Bedford Park
       state: South Australia
-      zip: 5042
+      postal-code: 5042
       country: Australia
 
     - id: 5
@@ -73,7 +74,7 @@ affiliations:
       institution: Flinders University
       city: Bedford Park
       state: South Australia
-      zip: 5042
+      postal-code: 5042
       country: Australia
 
 
@@ -101,7 +102,7 @@ issue-based dialogue between command-line AI agents on HPC systems, an
 external conversational AI, and a human investigator. Local workspaces remain the 
 authoritative location for data and code execution.
 
-We developed a new approach that we call Agent Handoffs, essentially a protocol for maintaining the scientific record, providing continuity across multiple agents,sessions, and computing environments, and recording provenance of agentic analysis.
+We developed a new approach that we call Agent Handoffs, essentially a protocol for maintaining the scientific record, providing continuity across multiple agents, sessions, and computing environments, and recording provenance of agentic analysis.
 
 We evaluate Agent Handoffs descriptively from its own operational record: 16 weeks
 across 20 projects and two national supercomputers, with 614 commits, 44 issues and 779 comments.
@@ -111,7 +112,7 @@ human-gated release, and a naming error that persisted across sessions
 before becoming shared agent policy. A prospective case follows three agents
 preparing and cross-reviewing this paper. 
 
-We surface multiple limitations that Long Horizon Agentic Scientific Applications must accomodate and distil these experiences into proposals for working with agentic scientific applications on HPC systems surrounding identity, provenance, scheduler-aware state, authority for external actions, and
+We surface multiple limitations that Long Horizon Agentic Scientific Applications must accommodate and distil these experiences into proposals for working with agentic scientific applications on HPC systems surrounding identity, provenance, scheduler-aware state, authority for external actions, and
 evaluation which all need to be built into the record.
 
 <!-- Integration (Claude Code). Citations: only keys present in references.bib. -->
@@ -144,14 +145,14 @@ needs to recover (Fig. 1).
 
 ![**Fig. 1. Coordination of the Long Horizon Agentic Scientific Applications using GitHub issues and multiple compute resources**. Git tracks context and evidence, while issues record dialogue and human decisions. Authoritative data and full analyses remain in the research workspaces. ](figures/fig-coordination.png){#fig:coordination}
 
-In this paper we explore the outcomes of nearly 800 issue and pull requests over a 16 weeks period, exploring the Git history to ask three questions:
+In this paper we explore the outcomes of nearly 800 issue and pull requests over a 16-week period, exploring the Git history to ask three questions:
 
 - **RQ1, continuity:** does the shared record let later sessions, other
   agents, and other machines pick up a question where it was left?
 - **RQ2, correction:** what correction-announcing comments are observable, what
   prompts the corrections, and what does the record fail to capture?
 - **RQ3, authority:** where do humans direct or gate the work, can the
-  record show who acted, and can the agents improve their reasoning to reduce the need for gating and optimise the use of researchers time.
+  record show who acted, and can the agents improve their reasoning to reduce the need for gating and optimise the use of researchers' time?
 
 The aggregate analysis is retrospective, over a frozen ~16-week record. A
 separate prospective case covers a later, bounded interval: the preparation
@@ -212,7 +213,7 @@ The requesting agent usually opens the issue in the source project's tracker for
 
 ## Consultation and resumption
 
-The requesting agent records the current state, the decision under review, supporting evidence, and its own assessment. An external collaborating agent with access can inspect that material and return an interpretation, critique, or proposed next step, interacting with the researcher for direct feedback. This feedback loop is critical to keep the agents on track, to address unforeseen challenges, and to monitor the progress towards the goals of the project. The workflow provides a self-contained return prompt addressed to the requesting agent that the researcher can paste it into the CLI session. Alternatively, the researcher or external agent may also update the GitHub issue with a longer instruction, and the remote agents requested to `check the issue` for new updates and additional work. In our use, a single project issue can hold multiple consultation and progress updates, and be accessed by multiple independent agents. An issue, therefore, usually outlasts any one consultation.
+The requesting agent records the current state, the decision under review, supporting evidence, and its own assessment. An external collaborating agent with access can inspect that material and return an interpretation, critique, or proposed next step, interacting with the researcher for direct feedback. This feedback loop is critical to keep the agents on track, to address unforeseen challenges, and to monitor the progress towards the goals of the project. The workflow provides a self-contained return prompt addressed to the requesting agent that the researcher can paste into the CLI session. Alternatively, the researcher or external agent may also update the GitHub issue with a longer instruction, and the remote agents requested to `check the issue` for new updates and additional work. In our use, a single project issue can hold multiple consultation and progress updates, and be accessed by multiple independent agents. An issue, therefore, usually outlasts any one consultation.
 
 When resuming, a local agent can recover the objective, evidence, and open decision from the recorded state, inspect the authoritative workspace, and act within its permissions. Follow-up evidence may prompt another consultation or be incorporated into durable project context ([Fig. 3](#fig:protocol)). Issue updates do not dispatch jobs or reconcile scheduler states as that resides with the remote agents. The Git and issue records support reconstruction of documented decisions, with gaps wherever exchanges, edits, workspace state, or execution outcomes were not captured, providing provenance for long horizon agentic scientific applications.
 
@@ -332,7 +333,7 @@ automated reviewer's conversation comments**,
 
 **Protocol adherence.** We designed the conventions as guidance, not enforced checks. For example, we found that of nine issues opened with the `[Ask ChatGPT]` template, seven contain a recorded external response while two have no comments, probably because they were used in an interactive ChatGPT session that extended further than the GitHub repository. <!-- E11 --> Similarly, 
 16 of 20 projects have a suggested `PROJECT.md`, and the repository holds 371 MB,
-with 11 files above the README's size guideline. Together, these demonstrate that the guidelines are generally applied, but occassionally ignored.
+with 11 files above the README's size guideline. Together, these demonstrate that the guidelines are generally applied, but occasionally ignored.
 
 # Case Studies
 
@@ -365,7 +366,7 @@ gated. Instructions relayed from the investigator first forbade external
 publication, then approved a public release.  <!-- C-A3 -->
 
 **B: A persistent error converted into durable policy** (Fig. 5). An agent reported a
-failed function, then retracted the claim 18 minutes later. In this case, the agents were handing DNA sequences, which are usually stored in a text file (called `fasta format`) where each record contains a unique identifier and a DNA sequence. Although the identifiers are required to be unique _within_ a sequence file, they are not required to be unique _between_ sequence files. The agents read two different files which had the same sequence identifier, and misunderstood the source of the sequences.
+failed function, then retracted the claim 18 minutes later. In this case, the agents were handling DNA sequences, which are usually stored in a text file (called `fasta format`) where each record contains a unique identifier and a DNA sequence. Although the identifiers are required to be unique _within_ a sequence file, they are not required to be unique _between_ sequence files. The agents read two different files which had the same sequence identifier, and misunderstood the source of the sequences.
 
 Although the generating script was fixed the next day, the derived input and
 score files were not regenerated. Twenty-five days later the agent re-cited
@@ -376,7 +377,7 @@ We created three different mechanisms to ensure that duplicated sequence identif
 human-approved edits to persistent text that fasta files are fragile. We did not measure later compliance
 with the rule.
 
-![**Fig. 5. An abstraction of Case B**. A claim retracted 18 minutes after it was posted resurfaced 25 days later: the generating script had been fixed the next day, but the derived files were not regenerated. An agentic reviewer reading the durable thread caught the error. We propogated the correction through three levels: (1) the thread, (2) a project rule with a content-hash tool, whose two defects automated review found before merge, and (3) the shared policy installed into every CLI agent's configuration. Columns are ordered, not to scale.](figures/fig-caseB.png){#fig:caseB}
+![**Fig. 5. An abstraction of Case B**. A claim retracted 18 minutes after it was posted resurfaced 25 days later: the generating script had been fixed the next day, but the derived files were not regenerated. An agentic reviewer reading the durable thread caught the error. We propagated the correction through three levels: (1) the thread, (2) a project rule with a content-hash tool, whose two defects automated review found before merge, and (3) the shared policy installed into every CLI agent's configuration. Columns are ordered, not to scale.](figures/fig-caseB.png){#fig:caseB}
 
 **C: Automated review.** We reviewed the pull requests and issues for the analysis discussed above. The review was
 requested explicitly by comments on the pull request (29 requests). <!-- E09 --> In one project, successive review rounds
@@ -404,7 +405,7 @@ different work package on the issue and begun work on its own branch. The
 branches changed disjoint sets of files. <!-- C-E1 --> The agents worked
 largely in parallel. There were 5 agent records explicitly addressing another agent in the baseline and 5 in the drafting stage. Two agents hit the same
 toolchain blocker, although the second agent's report does not cite the first's;
-the third agent later cited the workaround for all agents to persue.
+the third agent later cited the workaround for all agents to pursue.
 Fifty minutes in, we switched the drafting format from $\LaTeX$
 to Markdown. All three agents acknowledged the change and adapted within ten
 minutes. <!-- C-E3 -->
@@ -427,7 +428,7 @@ issue, and inside a private agent session, from which only that agent
 relayed them. Coordination traffic also had side effects: one agent's
 report twice triggered an automated bot on the coordination issue.
 
-![** Fig. 6 Case D: every ledger during the creation of this manuscript, by actor and window (20, 24 and 27 events)**. The baseline is reconstructed from records made before the ledger began. Hollow markers are events with bounded times or inferred events; the dashed bar is the time bound of the inferred relay (7). Later integration and reviews are neither shown nor counted, and the other agents' local sessions were not observed.](figures/fig-caseE.png){#fig:caseE}
+![**Fig. 6. Case D: event ledger during the creation of this manuscript, by actor and window (20, 24 and 27 events)**. The baseline is reconstructed from records made before the ledger began. Hollow markers are events with bounded times or inferred events; the dashed bar is the time bound of the inferred relay (7). Later integration and reviews are neither shown nor counted, and the other agents' local sessions were not observed.](figures/fig-caseE.png){#fig:caseE}
 
 **Failures and gaps.** We also observed the following failures and gaps in this system, which we treat as
 design requirements rather than anecdotes <!-- D-1..7; D7 is the convention drift under Protocol adherence -->:
@@ -483,7 +484,7 @@ gated external actions: instructions in the record, and the agent harness's
 own permission prompts (Case A).
 
 We propose that for long horizon agentic scientific applications we should use distinct, least-privilege machine identities, and verifiable
-actor, system, and session metadata in GitHub comments to ensure provenance and tracability. You can neither determine which agent was responsible for an action, nor whether a human authorised an action based on the self-reported headers or signed commits under a shared identity.
+actor, system, and session metadata in GitHub comments to ensure provenance and traceability. You can neither determine which agent was responsible for an action, nor whether a human authorised an action based on the self-reported headers or signed commits under a shared identity.
 
 **2. Scheduler integration and resource accounting.** The system was designed to sit above the
 schedulers. Agents submit Slurm and PBS jobs in their own
@@ -617,7 +618,7 @@ Record tokens/resources/timing/review/task outcomes when available; label observ
 
 **Limitations.** This is one research group's deployment, evaluated by
 people and agents who built and use it, and using case studies that were chosen for
-contrast. All the counts and labels were created by agents, checked by each other, but were not independently validate by a human. In this work, the comment is the unit, so one correction may be counted more than once. Timestamps are neither work nor effort, and scheduler logs and local agent transcripts were not analysed. The prospective case is an intentional demonstration, recorded by a participating agent that also wrote much of this paper, and the reviewing agents had drafted sections they reviewed. 
+contrast. All the counts and labels were created by agents, checked by each other, but were not independently validated by a human. In this work, the comment is the unit, so one correction may be counted more than once. Timestamps are neither work nor effort, and scheduler logs and local agent transcripts were not analysed. The prospective case is an intentional demonstration, recorded by a participating agent that also wrote much of this paper, and the reviewing agents had drafted sections they reviewed. 
 
 Without a baseline, we cannot say whether the system made the science faster, cheaper
 or more reliable, but our perspective is that it does all three. 
