@@ -71,7 +71,7 @@ affiliations:
 
     - id: 5
       department: Flinders Accelerator for Microbiome Exploration
-      institution: Flinders University
+      name: Flinders University
       city: Bedford Park
       state: South Australia
       postal-code: 5042
